@@ -1,0 +1,37 @@
+name: Sketch compilation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compile-uno:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: arduino/compile-sketches@v1
+        with:
+          fqbn: arduino:avr:uno
+          libraries: "[]"
+          sketch-paths: |
+            - exercises
+            - extras
+          enable-warnings-report: true
+
+  offline-package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - run: python tools/build_release.py
+      - uses: actions/upload-artifact@v6
+        with:
+          name: Arduino-Programs-Guide
+          path: dist/*.zip
