@@ -1,0 +1,23 @@
+name: Lesson improvement
+description: Propose a clearer explanation, test, diagram, or challenge.
+title: "[Lesson]: "
+labels: ["documentation"]
+body:
+  - type: input
+    id: lesson
+    attributes:
+      label: Lesson
+    validations:
+      required: true
+  - type: textarea
+    id: confusion
+    attributes:
+      label: What is unclear or missing?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed improvement
+    validations:
+      required: true

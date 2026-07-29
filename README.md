@@ -1,115 +1,70 @@
-# Supplementaries Arduino Exercises
+# Arduino Programs Guide
 
-This repository contains cleaned, formatted, and organized Arduino sketches for Exercises A to F, plus one extra Bluetooth LED example.
+[![Sketch compilation](https://github.com/devkyato/Arduino-Programs-Guide/actions/workflows/compile.yml/badge.svg)](https://github.com/devkyato/Arduino-Programs-Guide/actions/workflows/compile.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-## Repository Contents
+A progressive, hands-on Arduino Uno course covering serial commands, LED patterns,
+PWM motor control, state machines, and emergency-stop behavior. Each lesson
+includes a compile-checked sketch, wiring contract, test procedure, and extension
+ideas.
 
-- `exercises/exercise-a-arrow-controller/exercise_a_arrow_controller.ino`
-- `exercises/exercise-b-multi-led-pattern/exercise_b_multi_led_pattern.ino`
-- `exercises/exercise-c-smart-fan/exercise_c_smart_fan.ino`
-- `exercises/exercise-d-wheel-simulation/exercise_d_wheel_simulation.ino`
-- `exercises/exercise-e-knight-rider-motor-sync/exercise_e_knight_rider_motor_sync.ino`
-- `exercises/exercise-f-full-system-integration/exercise_f_full_system_integration.ino`
-- `extras/basic-bluetooth-led/basic_bluetooth_led.ino`
+> [!CAUTION]
+> Never connect a DC motor directly to an Arduino pin. Motor lessons require a
+> suitable transistor or H-bridge driver, flyback protection, an external motor
+> supply, and a shared ground. Read [Hardware safety](docs/hardware-safety.md)
+> before Exercises C–F.
 
-Everything listed above is already included in the repository.
+## Learning path
 
-## How To Use
+| Lesson | Project | Main concepts | Hardware |
+| --- | --- | --- | --- |
+| [A](docs/lessons/exercise-a.md) | Arrow controller | serial input, functions, digital output | 4 LEDs |
+| [B](docs/lessons/exercise-b.md) | Pattern selector | arrays, bit masks, non-blocking timing | 4 LEDs |
+| [C](docs/lessons/exercise-c.md) | Smart fan | PWM, command mapping, safe motor stop | 3 LEDs, driver, motor |
+| [D](docs/lessons/exercise-d.md) | Wheel simulation | H-bridge direction, state machines | 4 LEDs, dual driver, 2 motors |
+| [E](docs/lessons/exercise-e.md) | Synchronized scanner | numeric parsing, `map()`, animation | 4 LEDs, driver, motor |
+| [F](docs/lessons/exercise-f.md) | Integrated vehicle | analog input, emergency override, telemetry | full circuit |
 
-1. Clone or download this repository.
-2. Open the Arduino IDE.
-3. Open the exercise folder you want to test.
-4. Load the `.ino` file for that exercise.
-5. Connect your Arduino board.
-6. Select the correct board and COM port in the Arduino IDE.
-7. Upload the sketch.
-8. Open the Serial Monitor and set the baud rate to `9600`.
-9. Send commands from your Bluetooth app or serial connection based on the exercise instructions below.
+There is also a small [Bluetooth LED warm-up](extras/basic-bluetooth-led/)
+for testing a serial module before starting the main exercises.
 
-## Exercise Summary
+## Start here
 
-### Exercise A
+1. Read [Getting started](docs/getting-started.md).
+2. Build Exercise A with the board disconnected from power.
+3. Upload the sketch and test it in Serial Monitor before adding Bluetooth.
+4. Complete the lesson's verification checklist.
+5. Commit your observations and improvements in your own fork.
 
-Arrow controller using 4 LEDs.
+All sketches use `9600` baud and accept the same characters from USB Serial or a
+TTL serial Bluetooth module. On an Uno, the hardware serial pins are shared with
+USB; disconnect the module from pins 0/1 while uploading. See
+[Serial control](docs/serial-control.md).
 
-- `Q` = Up-Left
-- `E` = Up-Right
-- `Z` = Down-Left
-- `C` = Down-Right
-- `X` = OFF
+## Repository layout
 
-The Serial Monitor prints only the direction name.
+```text
+exercises/        Six progressively more involved Arduino sketches
+extras/           Small setup and diagnostic sketches
+docs/lessons/     Objectives, wiring tables, tests, and challenges
+docs/             Setup, safety, serial, and troubleshooting guides
+.github/          Contribution templates and automated compile checks
+```
 
-### Exercise B
+## Supported environment
 
-Bluetooth-controlled multi-LED pattern selector.
+The examples target the Arduino Uno and the Arduino AVR Boards core. CI compiles
+every sketch with the official Arduino toolchain. Other boards may use different
+PWM pins, voltage levels, serial ports, or ADC ranges; porting notes are welcome
+only when verified on hardware.
 
-- `A` = Blink All
-- `B` = Knight Rider
-- `C` = Alternate Blink
-- `D` = Wave
+## Contributing
 
-The Serial Monitor prints the selected LED pattern name.
+Student contributions are encouraged. Good changes include clearer diagrams,
+hardware results, non-blocking improvements, and new tests that preserve each
+lesson's learning objective. Read [CONTRIBUTING.md](CONTRIBUTING.md) before
+opening a pull request.
 
-### Exercise C
+## License
 
-Smart fan control using Bluetooth, 3 LEDs, and a DC motor.
-
-- `A` = OFF
-- `B` = ON
-- `C` = LOW
-- `D` = MEDIUM
-- `1` = HIGH
-
-The LEDs show the speed level, and the motor speed changes with the selected mode.
-
-### Exercise D
-
-Wheel of a car simulation using Bluetooth.
-
-- `F` = Forward
-- `L` = Left
-- `R` = Right
-- `B` = Reverse
-
-The LEDs show direction, and the wheels or motor outputs move according to the command.
-
-### Exercise E
-
-Knight Rider LED pattern with motor speed sync.
-
-- Send a Bluetooth value from `1` to `10`
-
-The LED animation becomes faster as the value increases, and the motor speed also increases.
-
-### Exercise F
-
-Full system integration with direction control, speed control, and emergency override.
-
-- `F` = Forward
-- `L` = Left
-- `R` = Right
-- `B` = Backward
-- Potentiometer = Speed control
-- Tact switch = Emergency stop override
-
-The system status and speed indicator LEDs are also used in this sketch.
-
-## Notes
-
-- The sketches were reformatted for readability and split into separate files.
-- Exercise A and Exercise B were created from the assignment screenshots.
-- Exercise E was adjusted so values `1` to `10` work more reliably.
-- Exercise F was adjusted so the emergency stop works correctly with `INPUT_PULLUP`.
-- Exercise F pin assignments were cleaned up for a more practical Arduino setup.
-
-## Important Reminder
-
-You may still need to change some pin numbers depending on:
-
-- your Arduino board
-- your motor driver
-- your Bluetooth module wiring
-- your actual LED and button connections
-
-If your Bluetooth app uses different button letters, you can edit the command characters in each sketch.
+[MIT](LICENSE)

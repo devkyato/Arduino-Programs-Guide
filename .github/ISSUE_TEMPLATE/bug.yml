@@ -1,0 +1,32 @@
+name: Sketch bug
+description: Report a reproducible sketch or documentation error.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: input
+    id: lesson
+    attributes:
+      label: Lesson and sketch
+      placeholder: Exercise B / exercise-b-multi-led-pattern.ino
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Board and core version
+      placeholder: Arduino Uno / Arduino AVR Boards 1.8.6
+    validations:
+      required: true
+  - type: textarea
+    id: circuit
+    attributes:
+      label: Circuit and power details
+      description: For motor exercises, include the driver and supply ratings.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction and observed behavior
+    validations:
+      required: true
