@@ -1,108 +1,89 @@
-const int ledLeft = 2;
-const int ledForward = 4;
-const int ledRight = 7;
-const int ledReverse = 8;
+// kLeftA/B and kRightA/B are logic inputs to a dual H-bridge, not direct
+// motor connections.
+constexpr uint8_t kLedLeft = 2;
+constexpr uint8_t kLedForward = 4;
+constexpr uint8_t kLedRight = 7;
+constexpr uint8_t kLedReverse = 8;
+constexpr uint8_t kLeftA = 10;
+constexpr uint8_t kLeftB = 11;
+constexpr uint8_t kRightA = 5;
+constexpr uint8_t kRightB = 6;
 
-const int motorPin1B = 10;
-const int motorPin2B = 11;
-const int motorPin1A = 5;
-const int motorPin2A = 6;
+char currentCommand = 'S';
+uint32_t blinkChangedAt = 0;
+bool reverseLedsOn = false;
 
-char switchState = 'X';
+void setLeds(bool left, bool forward, bool right, bool reverse) {
+  digitalWrite(kLedLeft, left ? HIGH : LOW);
+  digitalWrite(kLedForward, forward ? HIGH : LOW);
+  digitalWrite(kLedRight, right ? HIGH : LOW);
+  digitalWrite(kLedReverse, reverse ? HIGH : LOW);
+}
+
+void setMotors(bool leftA, bool leftB, bool rightA, bool rightB) {
+  digitalWrite(kLeftA, leftA ? HIGH : LOW);
+  digitalWrite(kLeftB, leftB ? HIGH : LOW);
+  digitalWrite(kRightA, rightA ? HIGH : LOW);
+  digitalWrite(kRightB, rightB ? HIGH : LOW);
+}
+
+void applyCommand(char command) {
+  currentCommand = command;
+  reverseLedsOn = true;
+  blinkChangedAt = millis();
+
+  switch (command) {
+    case 'F':
+      setLeds(false, true, false, false);
+      setMotors(true, false, false, true);
+      Serial.println(F("Direction: FORWARD"));
+      break;
+    case 'L':
+      setLeds(true, false, false, false);
+      setMotors(false, true, false, true);
+      Serial.println(F("Direction: LEFT"));
+      break;
+    case 'R':
+      setLeds(false, false, true, false);
+      setMotors(true, false, true, false);
+      Serial.println(F("Direction: RIGHT"));
+      break;
+    case 'B':
+      setLeds(true, true, true, true);
+      setMotors(false, true, true, false);
+      Serial.println(F("Direction: REVERSE"));
+      break;
+    default:
+      currentCommand = 'S';
+      setLeds(false, false, false, false);
+      setMotors(false, false, false, false);
+      Serial.println(F("Direction: STOP"));
+      break;
+  }
+}
 
 void setup() {
   Serial.begin(9600);
-
-  pinMode(ledLeft, OUTPUT);
-  pinMode(ledForward, OUTPUT);
-  pinMode(ledRight, OUTPUT);
-  pinMode(ledReverse, OUTPUT);
-
-  pinMode(motorPin1B, OUTPUT);
-  pinMode(motorPin2B, OUTPUT);
-  pinMode(motorPin1A, OUTPUT);
-  pinMode(motorPin2A, OUTPUT);
+  const uint8_t outputs[] = {kLedLeft, kLedForward, kLedRight, kLedReverse,
+                             kLeftA,   kLeftB,      kRightA,  kRightB};
+  for (uint8_t pin : outputs) {
+    pinMode(pin, OUTPUT);
+  }
+  applyCommand(currentCommand);
 }
 
 void loop() {
-  if (Serial.available() > 0) {
-    switchState = Serial.read();
+  while (Serial.available() > 0) {
+    const char received = Serial.read();
+    if (received != '\r' && received != '\n' && received != currentCommand) {
+      applyCommand(received);
+    }
   }
 
-  switch (switchState) {
-    case 'F':
-      Serial.println("Bluetooth app character code: F | Direction: Forward");
-
-      digitalWrite(ledLeft, LOW);
-      digitalWrite(ledForward, HIGH);
-      digitalWrite(ledRight, LOW);
-      digitalWrite(ledReverse, LOW);
-
-      digitalWrite(motorPin1B, HIGH);
-      digitalWrite(motorPin2B, LOW);
-      digitalWrite(motorPin1A, LOW);
-      digitalWrite(motorPin2A, HIGH);
-      break;
-
-    case 'L':
-      Serial.println("Bluetooth app character code: L | Direction: Left");
-
-      digitalWrite(ledLeft, HIGH);
-      digitalWrite(ledForward, LOW);
-      digitalWrite(ledRight, LOW);
-      digitalWrite(ledReverse, LOW);
-
-      digitalWrite(motorPin1B, LOW);
-      digitalWrite(motorPin2B, HIGH);
-      digitalWrite(motorPin1A, LOW);
-      digitalWrite(motorPin2A, HIGH);
-      break;
-
-    case 'R':
-      Serial.println("Bluetooth app character code: R | Direction: Right");
-
-      digitalWrite(ledLeft, LOW);
-      digitalWrite(ledForward, LOW);
-      digitalWrite(ledRight, HIGH);
-      digitalWrite(ledReverse, LOW);
-
-      digitalWrite(motorPin1B, HIGH);
-      digitalWrite(motorPin2B, LOW);
-      digitalWrite(motorPin1A, HIGH);
-      digitalWrite(motorPin2A, LOW);
-      break;
-
-    case 'B':
-      Serial.println("Bluetooth app character code: B | Direction: Reverse");
-
-      digitalWrite(ledLeft, HIGH);
-      digitalWrite(ledForward, HIGH);
-      digitalWrite(ledRight, HIGH);
-      digitalWrite(ledReverse, HIGH);
-      delay(300);
-
-      digitalWrite(ledLeft, LOW);
-      digitalWrite(ledForward, LOW);
-      digitalWrite(ledRight, LOW);
-      digitalWrite(ledReverse, LOW);
-      delay(300);
-
-      digitalWrite(motorPin1B, LOW);
-      digitalWrite(motorPin2B, HIGH);
-      digitalWrite(motorPin1A, HIGH);
-      digitalWrite(motorPin2A, LOW);
-      break;
-
-    default:
-      digitalWrite(ledLeft, LOW);
-      digitalWrite(ledForward, LOW);
-      digitalWrite(ledRight, LOW);
-      digitalWrite(ledReverse, LOW);
-
-      digitalWrite(motorPin1B, LOW);
-      digitalWrite(motorPin2B, LOW);
-      digitalWrite(motorPin1A, LOW);
-      digitalWrite(motorPin2A, LOW);
-      break;
+  if (currentCommand == 'B' &&
+      static_cast<uint32_t>(millis() - blinkChangedAt) >= 300) {
+    blinkChangedAt += 300;
+    reverseLedsOn = !reverseLedsOn;
+    setLeds(reverseLedsOn, reverseLedsOn, reverseLedsOn, reverseLedsOn);
   }
 }

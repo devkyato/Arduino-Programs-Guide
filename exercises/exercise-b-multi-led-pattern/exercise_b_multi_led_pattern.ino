@@ -1,106 +1,84 @@
-const int led1 = 2;
-const int led2 = 3;
-const int led3 = 4;
-const int led4 = 5;
+constexpr uint8_t kLedPins[] = {2, 3, 4, 5};
+constexpr uint8_t kLedCount = sizeof(kLedPins) / sizeof(kLedPins[0]);
 
-char btCommand = 'A';
+const uint8_t kBlinkAll[] = {0b1111, 0b0000};
+const uint8_t kKnightRider[] = {0b0001, 0b0010, 0b0100, 0b1000,
+                                0b0100, 0b0010};
+const uint8_t kAlternate[] = {0b0101, 0b1010};
+const uint8_t kWave[] = {0b0001, 0b0010, 0b0100, 0b1000};
+
+const uint8_t* pattern = kBlinkAll;
+uint8_t patternLength = sizeof(kBlinkAll);
+uint8_t patternIndex = 0;
+uint16_t intervalMs = 200;
+uint32_t changedAt = 0;
+char currentCommand = 'A';
+
+void writeMask(uint8_t mask) {
+  for (uint8_t index = 0; index < kLedCount; ++index) {
+    digitalWrite(kLedPins[index], bitRead(mask, index) ? HIGH : LOW);
+  }
+}
+
+void selectPattern(char command) {
+  currentCommand = command;
+  patternIndex = 0;
+  changedAt = millis();
+
+  switch (command) {
+    case 'A':
+      pattern = kBlinkAll;
+      patternLength = sizeof(kBlinkAll);
+      intervalMs = 200;
+      Serial.println(F("Pattern: BLINK ALL"));
+      break;
+    case 'B':
+      pattern = kKnightRider;
+      patternLength = sizeof(kKnightRider);
+      intervalMs = 120;
+      Serial.println(F("Pattern: KNIGHT RIDER"));
+      break;
+    case 'C':
+      pattern = kAlternate;
+      patternLength = sizeof(kAlternate);
+      intervalMs = 200;
+      Serial.println(F("Pattern: ALTERNATE"));
+      break;
+    case 'D':
+      pattern = kWave;
+      patternLength = sizeof(kWave);
+      intervalMs = 100;
+      Serial.println(F("Pattern: WAVE"));
+      break;
+    default:
+      currentCommand = 'X';
+      writeMask(0);
+      Serial.println(F("Pattern: OFF"));
+      return;
+  }
+  writeMask(pattern[patternIndex]);
+}
 
 void setup() {
   Serial.begin(9600);
-
-  pinMode(led1, OUTPUT);
-  pinMode(led2, OUTPUT);
-  pinMode(led3, OUTPUT);
-  pinMode(led4, OUTPUT);
+  for (uint8_t pin : kLedPins) {
+    pinMode(pin, OUTPUT);
+  }
+  selectPattern(currentCommand);
 }
 
 void loop() {
-  if (Serial.available() > 0) {
-    btCommand = Serial.read();
+  while (Serial.available() > 0) {
+    const char received = Serial.read();
+    if (received != '\r' && received != '\n' && received != currentCommand) {
+      selectPattern(received);
+    }
   }
 
-  if (btCommand == 'A') {
-    Serial.println("LED Pattern Name: Blink All");
-
-    digitalWrite(led1, HIGH);
-    digitalWrite(led2, HIGH);
-    digitalWrite(led3, HIGH);
-    digitalWrite(led4, HIGH);
-    delay(200);
-
-    digitalWrite(led1, LOW);
-    digitalWrite(led2, LOW);
-    digitalWrite(led3, LOW);
-    digitalWrite(led4, LOW);
-    delay(200);
-  } else if (btCommand == 'B') {
-    Serial.println("LED Pattern Name: Knight Rider");
-
-    digitalWrite(led1, HIGH);
-    digitalWrite(led2, LOW);
-    digitalWrite(led3, LOW);
-    digitalWrite(led4, LOW);
-    delay(120);
-
-    digitalWrite(led1, LOW);
-    digitalWrite(led2, HIGH);
-    delay(120);
-
-    digitalWrite(led2, LOW);
-    digitalWrite(led3, HIGH);
-    delay(120);
-
-    digitalWrite(led3, LOW);
-    digitalWrite(led4, HIGH);
-    delay(120);
-
-    digitalWrite(led4, LOW);
-    digitalWrite(led3, HIGH);
-    delay(120);
-
-    digitalWrite(led3, LOW);
-    digitalWrite(led2, HIGH);
-    delay(120);
-  } else if (btCommand == 'C') {
-    Serial.println("LED Pattern Name: Alternate Blink");
-
-    digitalWrite(led1, HIGH);
-    digitalWrite(led2, LOW);
-    digitalWrite(led3, HIGH);
-    digitalWrite(led4, LOW);
-    delay(200);
-
-    digitalWrite(led1, LOW);
-    digitalWrite(led2, HIGH);
-    digitalWrite(led3, LOW);
-    digitalWrite(led4, HIGH);
-    delay(200);
-  } else if (btCommand == 'D') {
-    Serial.println("LED Pattern Name: Wave");
-
-    digitalWrite(led1, HIGH);
-    digitalWrite(led2, LOW);
-    digitalWrite(led3, LOW);
-    digitalWrite(led4, LOW);
-    delay(100);
-
-    digitalWrite(led1, LOW);
-    digitalWrite(led2, HIGH);
-    delay(100);
-
-    digitalWrite(led2, LOW);
-    digitalWrite(led3, HIGH);
-    delay(100);
-
-    digitalWrite(led3, LOW);
-    digitalWrite(led4, HIGH);
-    delay(100);
-
-    digitalWrite(led4, LOW);
-  } else {
-    digitalWrite(led1, LOW);
-    digitalWrite(led2, LOW);
-    digitalWrite(led3, LOW);
-    digitalWrite(led4, LOW);
+  if (currentCommand != 'X' &&
+      static_cast<uint32_t>(millis() - changedAt) >= intervalMs) {
+    changedAt += intervalMs;
+    patternIndex = (patternIndex + 1) % patternLength;
+    writeMask(pattern[patternIndex]);
   }
 }
