@@ -7,7 +7,7 @@ body:
     id: lesson
     attributes:
       label: Lesson and sketch
-      placeholder: Exercise B / exercise_b_multi_led_pattern.ino
+      placeholder: Exercise B / exercise-b-multi-led-pattern.ino
     validations:
       required: true
   - type: input
