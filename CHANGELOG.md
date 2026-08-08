@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.0.2] - 2026-08-09
+
+### Changed
+
+- Overhaul Zenodo HTML description, README, citation metadata, and documentation index for archival presentation.
+- Add instructor guidance, Bluetooth warm-up lesson notes, and an Exercise B path into ArduinoPatterns.
+- Package `CITATION.cff` in the offline course ZIP and align attribution on `@dev.mako (devkyato)`.
+- Record the Zenodo concept DOI `10.5281/zenodo.21853286`.
+
 ## [1.0.1] - 2026-08-09
 
 - Add Zenodo and Citation File Format metadata for archival citation.
@@ -14,3 +23,4 @@
 
 [1.0.0]: https://github.com/devkyato/Arduino-Programs-Guide/releases/tag/v1.0.0
 [1.0.1]: https://github.com/devkyato/Arduino-Programs-Guide/compare/v1.0.0...v1.0.1
+[1.0.2]: https://github.com/devkyato/Arduino-Programs-Guide/compare/v1.0.1...v1.0.2

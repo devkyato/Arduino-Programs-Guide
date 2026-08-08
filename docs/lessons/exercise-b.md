@@ -30,3 +30,12 @@ extended validation; unsigned elapsed-time arithmetic keeps it safe.
 
 Add a pattern by defining a mask array and selecting it in `selectPattern()`.
 Avoid adding new `digitalWrite()` sequences or blocking delays.
+
+## Optional progression: ArduinoPatterns
+
+After this lesson works without blocking delays, students may optionally try the
+companion library [ArduinoPatterns](https://github.com/devkyato/Custom-Arduino-Libraries).
+Map the same pin bank and timed masks onto `LedBank` and `LedAnimator`, then compare
+the hand-written Exercise B sketch with the library examples such as
+`ScanningLight` and `AlternatingPatterns`. The course remains complete without the
+library; the goal is to recognize the abstraction, not to replace the learning exercise.
