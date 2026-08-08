@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata from this file."
+title: "Arduino Programs Guide: safety-first compile-checked Arduino Uno course"
+authors:
+  - family-names: devkyato
+    affiliation: "MATA Company"
+version: 1.0.1
+license: MIT
+repository-code: "https://github.com/devkyato/Arduino-Programs-Guide"
+url: "https://github.com/devkyato/Arduino-Programs-Guide"
+abstract: "A safety-first compile-checked Arduino Uno course."
+keywords: [Arduino, education, course, Uno, safety, PWM, motor control, embedded, serial]
+preferred-citation:
+  type: software
+  title: "Arduino Programs Guide: safety-first compile-checked Arduino Uno course"
+  authors:
+    - family-names: devkyato
+      affiliation: "MATA Company"
+  version: 1.0.1
