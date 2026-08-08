@@ -58,6 +58,23 @@ every sketch with the official Arduino toolchain. Other boards may use different
 PWM pins, voltage levels, serial ports, or ADC ranges; porting notes are welcome
 only when verified on hardware.
 
+## Citation
+
+If you use this software in research or teaching, please cite the Zenodo archive / this repository:
+
+```text
+devkyato. (2026). Arduino Programs Guide: safety-first compile-checked Arduino Uno course (Version 1.0.1).
+```
+
+See [CITATION.cff](CITATION.cff) for machine-readable metadata.
+
+## Applications
+
+- Introductory Arduino Uno coursework.
+- Safety-first PWM motor-control lessons.
+- Compile-checked embedded systems laboratories.
+- Independent practice with serial, state machines, and digital outputs.
+
 ## Contributing
 
 Student contributions are encouraged. Good changes include clearer diagrams,
