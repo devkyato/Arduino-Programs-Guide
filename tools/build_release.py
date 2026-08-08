@@ -13,6 +13,7 @@ INCLUDED = (
     "docs",
     "README.md",
     "CHANGELOG.md",
+    "CITATION.cff",
     "CONTRIBUTING.md",
     "CODE_OF_CONDUCT.md",
     "SECURITY.md",
@@ -45,9 +46,18 @@ def main() -> None:
             archive.writestr(info, path.read_bytes())
 
     with zipfile.ZipFile(output) as archive:
-        sketches = [name for name in archive.namelist() if name.endswith(".ino")]
+        names = set(archive.namelist())
+        sketches = [name for name in names if name.endswith(".ino")]
         if len(sketches) != 7:
             raise RuntimeError(f"expected 7 sketches, found {len(sketches)}")
+        required = {
+            "Arduino-Programs-Guide/CITATION.cff",
+            "Arduino-Programs-Guide/docs/README.md",
+            "Arduino-Programs-Guide/VERSION",
+        }
+        missing = required.difference(names)
+        if missing:
+            raise RuntimeError(f"release archive is missing: {sorted(missing)}")
 
     print(output)
 
