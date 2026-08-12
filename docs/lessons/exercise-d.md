@@ -23,8 +23,11 @@ using a different driver may require changing the four logic values.
 
 ## Verify
 
-With motor power disconnected, check each driver input and direction LED. With
-the vehicle lifted so wheels are clear, connect motor power at low voltage and
+With motor power disconnected, check each driver input and direction LED. This
+base sketch drives direction pins fully on or off (`digitalWrite`); it does not
+yet use PWM enable pins. On boards with ENA/ENB jumpers, remove those jumpers or
+keep enable pins at the lowest safe PWM before connecting motor power. With the
+vehicle lifted so wheels are clear, connect motor power at low voltage and
 verify one direction at a time. Confirm a stop command is accepted while the
 reverse LEDs are blinking.
 

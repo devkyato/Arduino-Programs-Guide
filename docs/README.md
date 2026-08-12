@@ -1,6 +1,6 @@
 # Documentation index
 
-Arduino Programs Guide 1.0.2 documentation for instructors, students, and offline archive users.
+Arduino Programs Guide 1.0.3 documentation for instructors, students, and offline archive users.
 
 ## Course setup
 
@@ -30,4 +30,4 @@ Arduino Programs Guide 1.0.2 documentation for instructors, students, and offlin
 
 ## Offline archive contents
 
-Release ZIP `Arduino-Programs-Guide-1.0.2.zip` includes exercises, extras, docs, citation metadata, changelog, and governance files so the course can be taught without a live GitHub session.
+Release ZIP `Arduino-Programs-Guide-1.0.3.zip` includes exercises, extras, docs, citation metadata, changelog, and governance files so the course can be taught without a live GitHub session.

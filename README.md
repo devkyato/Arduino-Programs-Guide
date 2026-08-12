@@ -4,7 +4,7 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21853286.svg)](https://doi.org/10.5281/zenodo.21853286)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Arduino Programs Guide 1.0.2 is a progressive, safety-first Arduino Uno course covering
+Arduino Programs Guide 1.0.3 is a progressive, safety-first Arduino Uno course covering
 serial commands, LED patterns, PWM motor control, state machines, and emergency-stop
 behaviour. Each lesson includes a compile-checked sketch, wiring contract, test procedure,
 and extension ideas.
@@ -96,7 +96,7 @@ only when verified on hardware.
 ## Citation
 
 ```text
-@dev.mako (devkyato). (2026). Arduino Programs Guide: safety-first compile-checked Arduino Uno course (Version 1.0.2). Zenodo. https://doi.org/10.5281/zenodo.21853286
+@dev.mako (devkyato). (2026). Arduino Programs Guide: safety-first compile-checked Arduino Uno course (Version 1.0.3). Zenodo. https://doi.org/10.5281/zenodo.21853286
 ```
 
 See [CITATION.cff](CITATION.cff) for machine-readable metadata.
