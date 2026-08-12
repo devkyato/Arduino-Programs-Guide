@@ -4,8 +4,8 @@ title: "Arduino Programs Guide: safety-first compile-checked Arduino Uno course"
 authors:
   - name: "@dev.mako (devkyato)"
     affiliation: "MATA Company"
-version: 1.0.2
-date-released: 2026-08-09
+version: 1.0.3
+date-released: 2026-08-12
 license: MIT
 repository-code: "https://github.com/devkyato/Arduino-Programs-Guide"
 url: "https://github.com/devkyato/Arduino-Programs-Guide"
@@ -37,8 +37,8 @@ preferred-citation:
   authors:
     - name: "@dev.mako (devkyato)"
       affiliation: "MATA Company"
-  version: 1.0.2
-  date-released: 2026-08-09
+  version: 1.0.3
+  date-released: 2026-08-12
   repository-code: "https://github.com/devkyato/Arduino-Programs-Guide"
   doi: 10.5281/zenodo.21853286
   license: MIT
