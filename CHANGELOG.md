@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased]
+
+### Changed
+
+- Soft-start Exercise F so the first motion command requires the speed pot near minimum.
+- Clarify Exercise D full-on motor wiring and enable-pin safety expectations.
+- Strengthen Bluetooth warm-up guidance for 3.3 V RX level shifting.
+
 ## [1.0.2] - 2026-08-09
 
 ### Changed

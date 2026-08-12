@@ -22,7 +22,9 @@ a rated dual H-bridge, external supply, protection, and common ground.
 ## Behavior
 
 `F`, `B`, `L`, and `R` request motion; any other command requests stop. A 50 ms
-stop interval occurs before a new direction is energized. Pressing the emergency
+stop interval occurs before a new direction is energized. The first motion
+command is refused until the speed potentiometer is near its minimum so a
+centered or high pot cannot launch motors at full PWM. Pressing the emergency
 button stops all motor PWM immediately, flashes the direction LEDs, and discards
 the old direction. Releasing the button does not resume motion—a new command is
 required.
@@ -30,10 +32,12 @@ required.
 ## Verify
 
 1. Keep motor power disconnected and verify every indicator and driver input.
-2. Press emergency stop during every requested direction.
-3. Hold the button, send commands, then release it; the motors must remain stopped.
-4. Turn the potentiometer through its range and check reported PWM.
-5. Secure the vehicle before cautious powered testing.
+2. Leave the potentiometer away from minimum and send `F`; the sketch must refuse motion.
+3. Turn the potentiometer to minimum, then send a direction and raise speed gradually.
+4. Press emergency stop during every requested direction.
+5. Hold the button, send commands, then release it; the motors must remain stopped.
+6. Turn the potentiometer through its range and check reported PWM.
+7. Secure the vehicle before cautious powered testing.
 
 ## Challenge
 

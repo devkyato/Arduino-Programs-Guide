@@ -13,6 +13,7 @@ constexpr uint8_t kRightB = 9;
 constexpr uint8_t kEmergencyButton = 12;
 constexpr uint8_t kSpeedPot = A0;
 constexpr uint16_t kDirectionDeadTimeMs = 50;
+constexpr uint16_t kSoftStartMaxRaw = 40;
 
 enum class Direction : uint8_t { kStop, kForward, kBackward, kLeft, kRight };
 
@@ -24,6 +25,7 @@ uint32_t telemetryAt = 0;
 uint8_t speedPwm = 0;
 bool emergencyActive = false;
 bool emergencyLightsOn = false;
+bool softStartCleared = false;
 
 void stopMotors() {
   analogWrite(kLeftA, 0);
@@ -97,23 +99,33 @@ void updateMotors() {
 }
 
 void handleCommand(char command) {
+  Direction next = Direction::kStop;
   switch (command) {
     case 'F':
-      requestDirection(Direction::kForward);
+      next = Direction::kForward;
       break;
     case 'B':
-      requestDirection(Direction::kBackward);
+      next = Direction::kBackward;
       break;
     case 'L':
-      requestDirection(Direction::kLeft);
+      next = Direction::kLeft;
       break;
     case 'R':
-      requestDirection(Direction::kRight);
+      next = Direction::kRight;
       break;
     default:
-      requestDirection(Direction::kStop);
+      next = Direction::kStop;
       break;
   }
+
+  if (next != Direction::kStop && !softStartCleared) {
+    if (analogRead(kSpeedPot) > kSoftStartMaxRaw) {
+      Serial.println(F("Turn speed pot to minimum before first motion"));
+      return;
+    }
+    softStartCleared = true;
+  }
+  requestDirection(next);
 }
 
 const __FlashStringHelper* directionName(Direction direction) {
