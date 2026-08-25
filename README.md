@@ -4,7 +4,7 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21853286.svg)](https://doi.org/10.5281/zenodo.21853286)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Arduino Programs Guide 1.0.3 is a progressive, safety-first Arduino Uno course covering
+Arduino Programs Guide 1.1.0 is a progressive, safety-first Arduino Uno course covering
 serial commands, LED patterns, PWM motor control, state machines, and emergency-stop
 behaviour. Each lesson includes a compile-checked sketch, wiring contract, test procedure,
 and extension ideas.
@@ -35,6 +35,10 @@ and extension ideas.
 
 There is also a [Bluetooth LED warm-up](docs/lessons/bluetooth-warmup.md) for testing a
 serial module before starting the main exercises.
+
+Six [practice activities](docs/activities/README.md) extend the course with a
+serial quiz, stopwatch, reaction timer, pedestrian request controller, analog
+level meter, and communication-timeout heartbeat.
 
 ## Start here
 
@@ -90,13 +94,16 @@ only when verified on hardware.
 - [Serial control](docs/serial-control.md)
 - [Troubleshooting](docs/troubleshooting.md)
 - [Lessons A–F](docs/lessons/)
+- [Practice activities](docs/activities/README.md)
+- [Instructor checklist](docs/INSTRUCTOR_CHECKLIST.md)
+- [Assessment rubric](docs/ASSESSMENT_RUBRIC.md)
 - [Bluetooth warm-up](docs/lessons/bluetooth-warmup.md)
 - [Changelog](CHANGELOG.md)
 
 ## Citation
 
 ```text
-@dev.mako (devkyato). (2026). Arduino Programs Guide: safety-first compile-checked Arduino Uno course (Version 1.0.3). Zenodo. https://doi.org/10.5281/zenodo.21853286
+@dev.mako (devkyato). (2026). Arduino Programs Guide: safety-first compile-checked Arduino Uno course (Version 1.1.0). Zenodo. https://doi.org/10.5281/zenodo.21853286
 ```
 
 See [CITATION.cff](CITATION.cff) for machine-readable metadata.

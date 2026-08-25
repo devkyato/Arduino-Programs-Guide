@@ -48,10 +48,13 @@ def main() -> None:
     with zipfile.ZipFile(output) as archive:
         names = set(archive.namelist())
         sketches = [name for name in names if name.endswith(".ino")]
-        if len(sketches) != 7:
-            raise RuntimeError(f"expected 7 sketches, found {len(sketches)}")
+        if len(sketches) != 13:
+            raise RuntimeError(f"expected 13 sketches, found {len(sketches)}")
         required = {
             "Arduino-Programs-Guide/CITATION.cff",
+            "Arduino-Programs-Guide/docs/ASSESSMENT_RUBRIC.md",
+            "Arduino-Programs-Guide/docs/INSTRUCTOR_CHECKLIST.md",
+            "Arduino-Programs-Guide/docs/activities/README.md",
             "Arduino-Programs-Guide/docs/README.md",
             "Arduino-Programs-Guide/VERSION",
         }

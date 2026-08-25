@@ -2,6 +2,20 @@
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-08-25
+
+### Added
+
+- Add six compile-checked practice activities covering serial input, edge
+  detection, state machines, queued requests, analog sampling, and timeouts.
+- Add matching activity sheets, an instructor checklist, and an assessment
+  rubric for repeatable classroom use.
+
+### Changed
+
+- Expand the README and documentation index and include 13 sketches in the
+  deterministic offline course archive.
+
 ## [1.0.3] - 2026-08-12
 
 ### Changed
@@ -35,3 +49,4 @@
 [1.0.1]: https://github.com/devkyato/Arduino-Programs-Guide/compare/v1.0.0...v1.0.1
 [1.0.3]: https://github.com/devkyato/Arduino-Programs-Guide/compare/v1.0.2...v1.0.3
 [1.0.2]: https://github.com/devkyato/Arduino-Programs-Guide/compare/v1.0.1...v1.0.2
+[1.1.0]: https://github.com/devkyato/Arduino-Programs-Guide/compare/v1.0.3...v1.1.0
